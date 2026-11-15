@@ -1,0 +1,30 @@
+# Unreal Engine 5
+Binaries/
+Build/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+.vscode/
+.idea/
+
+# Generierte Projektdateien
+*.sln
+*.suo
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+*.xcodeproj
+*.xcworkspace
+
+# Plugins (Binärdateien)
+Plugins/**/Binaries/
+Plugins/**/Intermediate/
+
+# Betriebssystem
+.DS_Store
+Thumbs.db
+
+# Lokale Rohdaten (swisstopo etc.), nur Quellen und Skripte einchecken
+RawData/
