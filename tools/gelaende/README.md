@@ -14,5 +14,7 @@ Reihenfolge:
 
 7. `baumpositionen.py` exportiert die Baumpositionen (nach `build2.py` laufen lassen), `baeume_blender.py` baut die Baum-Varianten und verteilt sie in Blender. Die alten Kegelbäume in `build2.py` sind damit ersetzt (in der abgelegten .blend bereits entfernt).
 
+8. `gebaeude_inventar.py` zerlegt die Gebäudemaske in Einzelhäuser und schreibt das Inventar (CSV/JSON/GeoJSON, Karte). `haeuser_blender.py` baut daraus die detaillierten Häuser in Blender und entfernt die alten Klötze.
+
 Hinweis: Das Bodenmaterial mit Nahdetail wurde danach direkt in Blender gebaut (siehe `docs/gelaende-swisstopo-blender.md`) und ist in der abgelegten .blend enthalten, aber noch nicht in `build2.py`.
 Quelle der Daten: swisstopo. Nutzungsbedingungen vor Veroeffentlichung pruefen.
