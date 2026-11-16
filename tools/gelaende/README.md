@@ -18,5 +18,7 @@ Reihenfolge:
 
 9. `schiessanlage_blender.py` baut Schiessplattform am Schützenhaus H100 und die Scheibenanlage (nach `haeuser_blender.py` ausführen).
 
+10. Unreal-Export und Aufbau: siehe `tools/unreal/README_unreal.md`.
+
 Hinweis: Das Bodenmaterial mit Nahdetail wurde danach direkt in Blender gebaut (siehe `docs/gelaende-swisstopo-blender.md`) und ist in der abgelegten .blend enthalten, aber noch nicht in `build2.py`.
 Quelle der Daten: swisstopo. Nutzungsbedingungen vor Veroeffentlichung pruefen.

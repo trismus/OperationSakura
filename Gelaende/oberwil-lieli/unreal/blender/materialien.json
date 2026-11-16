@@ -1,0 +1,202 @@
+{
+ "Putz_4": {
+  "farbe_lin": [
+   0.448,
+   0.42,
+   0.3801
+  ],
+  "rauheit": 0.9,
+  "metall": 0.0,
+  "deckkraft": 1.0
+ },
+ "Dach_Haus": {
+  "farbe_lin": [
+   0.8,
+   0.8,
+   0.8
+  ],
+  "rauheit": 0.7,
+  "metall": 0.0,
+  "deckkraft": 1.0
+ },
+ "Fenster": {
+  "farbe_lin": [
+   0.03,
+   0.045,
+   0.06
+  ],
+  "rauheit": 0.08,
+  "metall": 0.0,
+  "deckkraft": 1.0
+ },
+ "Tuer_Holz": {
+  "farbe_lin": [
+   0.12,
+   0.07,
+   0.04
+  ],
+  "rauheit": 0.6,
+  "metall": 0.0,
+  "deckkraft": 1.0
+ },
+ "Folie_Gewaechshaus": {
+  "farbe_lin": [
+   0.75,
+   0.78,
+   0.75
+  ],
+  "rauheit": 0.35,
+  "metall": 0.0,
+  "deckkraft": 0.75
+ },
+ "Putz_5": {
+  "farbe_lin": [
+   0.8276,
+   0.8073,
+   0.7484
+  ],
+  "rauheit": 0.9,
+  "metall": 0.0,
+  "deckkraft": 1.0
+ },
+ "Putz_1": {
+  "farbe_lin": [
+   0.7484,
+   0.7106,
+   0.6038
+  ],
+  "rauheit": 0.9,
+  "metall": 0.0,
+  "deckkraft": 1.0
+ },
+ "Putz_2": {
+  "farbe_lin": [
+   0.5225,
+   0.477,
+   0.3931
+  ],
+  "rauheit": 0.9,
+  "metall": 0.0,
+  "deckkraft": 1.0
+ },
+ "Putz_3": {
+  "farbe_lin": [
+   0.6921,
+   0.5705,
+   0.3424
+  ],
+  "rauheit": 0.9,
+  "metall": 0.0,
+  "deckkraft": 1.0
+ },
+ "Putz_0": {
+  "farbe_lin": [
+   0.6383,
+   0.6038,
+   0.5071
+  ],
+  "rauheit": 0.9,
+  "metall": 0.0,
+  "deckkraft": 1.0
+ },
+ "Beton": {
+  "farbe_lin": [
+   0.2633,
+   0.2633,
+   0.233
+  ],
+  "rauheit": 0.95,
+  "metall": 0.0,
+  "deckkraft": 1.0
+ },
+ "Blech": {
+  "farbe_lin": [
+   0.1329,
+   0.1549,
+   0.1706
+  ],
+  "rauheit": 0.45,
+  "metall": 0.7,
+  "deckkraft": 1.0
+ },
+ "Holz_Schiess": {
+  "farbe_lin": [
+   0.1329,
+   0.055,
+   0.0153
+  ],
+  "rauheit": 0.7,
+  "metall": 0.0,
+  "deckkraft": 1.0
+ },
+ "Schiessmatte": {
+  "farbe_lin": [
+   0.0134,
+   0.0835,
+   0.0174
+  ],
+  "rauheit": 0.95,
+  "metall": 0.0,
+  "deckkraft": 1.0
+ },
+ "Scheibe_weiss": {
+  "farbe_lin": [
+   0.6921,
+   0.6921,
+   0.6383
+  ],
+  "rauheit": 0.9,
+  "metall": 0.0,
+  "deckkraft": 1.0
+ },
+ "Scheibe_schwarz": {
+  "farbe_lin": [
+   0.0023,
+   0.0023,
+   0.0023
+  ],
+  "rauheit": 0.8,
+  "metall": 0.0,
+  "deckkraft": 1.0
+ },
+ "Flagge_rot": {
+  "farbe_lin": [
+   0.5225,
+   0.0023,
+   0.0023
+  ],
+  "rauheit": 0.8,
+  "metall": 0.0,
+  "deckkraft": 1.0
+ },
+ "Gebaeude": {
+  "farbe_lin": [
+   0.8,
+   0.8,
+   0.8
+  ],
+  "rauheit": 0.8,
+  "metall": 0.0,
+  "deckkraft": 1.0
+ },
+ "Rinde": {
+  "farbe_lin": [
+   0.8,
+   0.8,
+   0.8
+  ],
+  "rauheit": 0.95,
+  "metall": 0.0,
+  "deckkraft": 1.0
+ },
+ "Laub_Nadel": {
+  "farbe_lin": [
+   0.8,
+   0.8,
+   0.8
+  ],
+  "rauheit": 0.85,
+  "metall": 0.0,
+  "deckkraft": 1.0
+ }
+}

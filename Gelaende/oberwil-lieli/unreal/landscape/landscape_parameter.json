@@ -1,0 +1,27 @@
+{
+ "hinweis": "Landscape > Manage > New > Import from File",
+ "heightmap": "heightmap_1009.r16 (16 Bit, little endian) oder die PNG",
+ "resolution": "1009 x 1009",
+ "quads_pro_section": 63,
+ "sections_pro_component": "1x1",
+ "components": "16 x 16",
+ "scale": {
+  "x": 138.8889,
+  "y": 138.8889,
+  "z": 23.6547
+ },
+ "location_cm": {
+  "x": -70000.0,
+  "y": -70000.0,
+  "z": 5464.59
+ },
+ "gelaende_mitte_lv95": {
+  "E": 2672500,
+  "N": 1243000
+ },
+ "hoehe_m_ue_meer": {
+  "roh_0": 494.09,
+  "roh_65535": 615.2
+ },
+ "ausrichtung": "Pixel 0,0 = Nordwest-Ecke = Unreal (-70000, -70000); Norden zeigt nach -Y"
+}
