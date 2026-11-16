@@ -16,5 +16,7 @@ Reihenfolge:
 
 8. `gebaeude_inventar.py` zerlegt die Gebäudemaske in Einzelhäuser und schreibt das Inventar (CSV/JSON/GeoJSON, Karte). `haeuser_blender.py` baut daraus die detaillierten Häuser in Blender und entfernt die alten Klötze.
 
+9. `schiessanlage_blender.py` baut Schiessplattform am Schützenhaus H100 und die Scheibenanlage (nach `haeuser_blender.py` ausführen).
+
 Hinweis: Das Bodenmaterial mit Nahdetail wurde danach direkt in Blender gebaut (siehe `docs/gelaende-swisstopo-blender.md`) und ist in der abgelegten .blend enthalten, aber noch nicht in `build2.py`.
 Quelle der Daten: swisstopo. Nutzungsbedingungen vor Veroeffentlichung pruefen.
