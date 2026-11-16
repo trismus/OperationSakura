@@ -1,4 +1,4 @@
-# Gelände Oberwil-Lieli: swisstopo → Blender (v0.3)
+# Gelände Oberwil-Lieli: swisstopo → Blender (v0.4)
 
 ## Ausschnitt
 - LV95: E 2671800–2673200, N 1242300–1243700 (1400 × 1400 m = 1,96 km²), Mitte E 2672500 / N 1243000.
@@ -11,8 +11,9 @@
 - swissTLM3D Strassen und Wege (179 Objekte, Art + Belag) und Gewässer (19) über die Identify-API von api3.geo.admin.ch (layer ch.swisstopo.swisstlm3d-strassen / -gewaessernetz). Die Waldschicht ist über diese API nicht abfragbar, Wald kommt aus dem Höhenmodell.
 - Nutzungsbedingungen vor Veröffentlichung prüfen, Quelle angeben.
 
-## Stand v0.3 (Blender 5.3, `Gelaende/oberwil-lieli/oberwil_lieli_gelaende.blend`)
-- Bäume: ca. 7900 Nadel- (3 gestapelte Kegel) und 3500 Laubbäume (Blob), mit Stamm und Kronenfarbe aus dem Luftbild (Vertex-Color, linear).
+## Stand v0.4 (Blender 5.3, `Gelaende/oberwil-lieli/oberwil_lieli_gelaende.blend`, 28 MB, eigenständig mit eingepackten Texturen)
+- Bäume: 7931 Fichten und 3534 Laubbäume als Instanzen (Geometry Nodes, Instance on Points). Je 3 Varianten: Fichte mit 11 bis 15 hängenden Astetagen (ca. 650 Flächen), Laubbaum mit Stamm, Gabelästen und Kronenballen (ca. 1200 Flächen). Skalierung aus der echten Höhe, Zufallsdrehung und -breite, Kronenfarbe aus dem Luftbild (Attribut `tcol`) mit Rauschen. Positionen in `baumpositionen.npy` (x, y, z, Höhe, Nadelbaum, R, G, B), Skripte `tools/gelaende/baumpositionen.py` und `baeume_blender.py`.
+- Datei aufgeräumt: alte Kegelbäume (525'000 Flächen) entfernt, Sammlungen 01_Gelaende bis 05_Kameras, Bodenkarten eingepackt.
 - Strassen/Wege als Bänder aus swissTLM3D (Hartbelag = Asphalt, sonst Kies), Bäche als Flächen.
 - Gebäude: Dachfläche aus Höhenraster, Wände verputzt, Dach aus Luftbild.
 - Boden: Bodenbedeckungs-Karte aus dem Luftbild (Gras 42 %, Stoppelfeld 18 %, Acker 0,5 %, Wald 37 %; `landcover_gsp_2048.png` = R Gras / G Stoppel / B Acker, `landcover_wald_2048.png`). Pro Klasse eigenes Nahdetail (Grasbüschel, Halmstruktur, Furchen, Laubstreu) mit Bump, plus Entsättigung.
@@ -23,7 +24,7 @@
 ## Offen / nächste Schritte
 - Waldboden und Wege aus der Nähe prüfen, Acker-Klasse ist fast leer (Schwellen anpassen).
 - Gras/Büsche als Geometrie, Zäune, Mauern, Schützenhaus und Scheibenstand modellieren.
-- Bäume aus Assets statt Low-Poly, Dunst über Kamera-Pass statt Weltvolumen.
+- Büsche und Unterholz am Waldrand, Dunst über Kamera-Pass statt Weltvolumen. Im Viewport sind rund 10 Mio. Flächen schwer: Modifier `Baeume` bei Bedarf abschalten oder Solid-Ansicht nutzen.
 - Gebäude: swissBUILDINGS3D (echte Dachformen).
 - Export in die Engine (Heightmap 1009/2017 liegt bereit).
 - Fiktive Ortsnamen und Abgleich der Stellung mit Operation 1.

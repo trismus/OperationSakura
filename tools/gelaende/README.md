@@ -12,5 +12,7 @@ Reihenfolge:
 5. `build2.py`: Blender-Szene (Terrain, Gebaeude, Baeume, Strassen, Gewaesser, Himmel, Kameras) und Masken fuer die Engine.
 6. `pack2.py`: Textur in die .blend packen. `export_heightmap.py`: Heightmap fuer die Engine.
 
+7. `baumpositionen.py` exportiert die Baumpositionen (nach `build2.py` laufen lassen), `baeume_blender.py` baut die Baum-Varianten und verteilt sie in Blender. Die alten Kegelbäume in `build2.py` sind damit ersetzt (in der abgelegten .blend bereits entfernt).
+
 Hinweis: Das Bodenmaterial mit Nahdetail wurde danach direkt in Blender gebaut (siehe `docs/gelaende-swisstopo-blender.md`) und ist in der abgelegten .blend enthalten, aber noch nicht in `build2.py`.
 Quelle der Daten: swisstopo. Nutzungsbedingungen vor Veroeffentlichung pruefen.
