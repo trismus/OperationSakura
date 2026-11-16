@@ -16,6 +16,7 @@ Konzeptphase. Noch kein Unreal-Projekt im Repo.
 - [Konzept](docs/konzept.md)
 - [Squad-Design](docs/squad-design.md)
 - [Operation 1: Stellung halten](docs/operation-1-stellung-halten.md)
+- [Gelände Oberwil-Lieli (swisstopo → Blender)](docs/gelaende-swisstopo-blender.md), Daten in `Gelaende/oberwil-lieli/`, Skripte in `tools/gelaende/`
 
 ## Technik (geplant)
 - Engine: Unreal Engine 5 (Entscheid offen)

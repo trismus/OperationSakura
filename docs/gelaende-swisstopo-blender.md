@@ -1,0 +1,29 @@
+# Gelände Oberwil-Lieli: swisstopo → Blender (v0.3)
+
+## Ausschnitt
+- LV95: E 2671800–2673200, N 1242300–1243700 (1400 × 1400 m = 1,96 km²), Mitte E 2672500 / N 1243000.
+- Enthält: Schiessanlage (300 m, Schusslinie vom Schützenhaus bei Augenweid nach SO Richtung Plattenholz), Südrand Siedlung, Falterhau, Birchhau/Plattenholz (Wald), Rütenen, Bachtobel im Südwesten.
+- Höhe 494,1 m bis 615,2 m ü. M.
+- Schiessstand (ca. E 2672405 / N 1242907) und Scheibenstand (ca. E 2672670 / N 1242762) aus dem Kartensymbol 1:25000 geschätzt. Im Blender-Render liegt am Ende der Bahn ein Erdwall (Kugelfang) genau dort, der Scheibenstand passt damit sehr wahrscheinlich.
+
+## Datenquellen (alle swisstopo)
+- swissALTI3D 0,5 m (Gelände), swissSURFACE3D Raster 0,5 m (Gebäude/Bäume), swissIMAGE per WMS (0,25 m).
+- swissTLM3D Strassen und Wege (179 Objekte, Art + Belag) und Gewässer (19) über die Identify-API von api3.geo.admin.ch (layer ch.swisstopo.swisstlm3d-strassen / -gewaessernetz). Die Waldschicht ist über diese API nicht abfragbar, Wald kommt aus dem Höhenmodell.
+- Nutzungsbedingungen vor Veröffentlichung prüfen, Quelle angeben.
+
+## Stand v0.3 (Blender 5.3, `Gelaende/oberwil-lieli/oberwil_lieli_gelaende.blend`)
+- Bäume: ca. 7900 Nadel- (3 gestapelte Kegel) und 3500 Laubbäume (Blob), mit Stamm und Kronenfarbe aus dem Luftbild (Vertex-Color, linear).
+- Strassen/Wege als Bänder aus swissTLM3D (Hartbelag = Asphalt, sonst Kies), Bäche als Flächen.
+- Gebäude: Dachfläche aus Höhenraster, Wände verputzt, Dach aus Luftbild.
+- Boden: Bodenbedeckungs-Karte aus dem Luftbild (Gras 42 %, Stoppelfeld 18 %, Acker 0,5 %, Wald 37 %; `landcover_gsp_2048.png` = R Gras / G Stoppel / B Acker, `landcover_wald_2048.png`). Pro Klasse eigenes Nahdetail (Grasbüschel, Halmstruktur, Furchen, Laubstreu) mit Bump, plus Entsättigung.
+- Himmel Nishita, 3 Kameras (Übersicht, Schiesslinie, Waldrand).
+- Masken und Vektoren für die Engine: `maske_gebaeude_wald_strassen_1009.png` (R Gebäude / G Wald / B Strassen), `swisstlm3d_strassen_gewaesser.geojson.json`, Heightmaps 1009/2017 (16 Bit, 0 = 494,09 m, 65535 = 615,20 m).
+- Hinweise: Welt-Volumen (Dunst) im Cycles-Render führte zu schwarzem Bild, deaktiviert. Beim Skalieren von RGBA-PNGs verrechnet PIL die Farbe mit Alpha, deshalb Masken ohne Alpha speichern. Das Bodenmaterial wurde direkt in Blender gebaut und ist noch nicht in `tools/gelaende/build2.py`.
+
+## Offen / nächste Schritte
+- Waldboden und Wege aus der Nähe prüfen, Acker-Klasse ist fast leer (Schwellen anpassen).
+- Gras/Büsche als Geometrie, Zäune, Mauern, Schützenhaus und Scheibenstand modellieren.
+- Bäume aus Assets statt Low-Poly, Dunst über Kamera-Pass statt Weltvolumen.
+- Gebäude: swissBUILDINGS3D (echte Dachformen).
+- Export in die Engine (Heightmap 1009/2017 liegt bereit).
+- Fiktive Ortsnamen und Abgleich der Stellung mit Operation 1.

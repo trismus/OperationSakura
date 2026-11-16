@@ -1,0 +1,11 @@
+Oberwil-Lieli Gelaende (Operation Sakura, Vertical Slice)
+Ausschnitt LV95: E 2671800-2673200, N 1242300-1243700 (1400 x 1400 m = 1.96 km2), Mitte E 2672500 / N 1243000
+Hoehe: 494.09 m bis 615.20 m ue.M. (16-bit PNG: 0 = 494.09 m, 65535 = 615.20 m; Hoehenunterschied 121.11 m)
+Blender: 1 Einheit = 1 m, X = Ost, Y = Nord, Z = Hoehe minus 500 m, Ursprung = Gebietsmitte
+Quellen: swisstopo swissALTI3D (0.5 m), swissSURFACE3D Raster (0.5 m), swissIMAGE (WMS, 0.25 m)
+Lizenz/Nutzungsbedingungen von swisstopo vor Veroeffentlichung pruefen und Quelle angeben.
+Schiessstand/Scheibenstand-Markierungen: ca. aus Kartensymbol 1:25000 geschaetzt.
+
+Dateien: oberwil_lieli_gelaende.blend (Blender 5.3, Textur eingepackt), heightmap_*_16bit.png, luftbild_4096.jpg,
+landcover_gsp_2048.png (R Gras, G Stoppel, B Acker), landcover_wald_2048.png, maske_gebaeude_wald_strassen_1009.png (R Gebaeude, G Wald, B Strassen),
+swisstlm3d_strassen_gewaesser.geojson.json (Vektoren, LV95).
