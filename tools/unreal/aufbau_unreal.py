@@ -2,7 +2,7 @@
 NOCH NICHT IN UNREAL GETESTET: Jeder Schritt steht in try/except und meldet Fehler im Output Log.
 Voraussetzungen: Der Landscape ist nach README_unreal.md schon importiert. Dann importiert das Skript:
   1. Materialien (M_Einfach, M_Folie, M_Baum und je eine Instanz pro Blender-Material)
-  2. haeuser.fbx -> 130 Static Meshes, Dachfarbe pro Haus, Haeuser als Actors an die Positionen aus haeuser.csv
+  2. baukasten.fbx -> 30 Hausmodule, 10727 Modul-Instanzen aus haeuser_module.csv (Putz-/Dachfarbe pro Haus als Custom Data 0..5)
   3. schiessanlage.fbx und gebaeude_rest.fbx -> am Nullpunkt
   4. baeume_varianten.fbx -> 6 Meshes, 11465 Baeume als Instanced Static Mesh (Farbe pro Instanz als Custom Data)
   5. strassen.json -> je Linie ein Actor mit Spline (fuer Strassen-/Wegwerkzeuge, PCG oder Decals)
@@ -53,21 +53,25 @@ def skal(p, name, wert, ziel):
 
 MI = {}
 # Blender-Basisfarben, die in der Materialliste nicht stimmen (Farbe kommt dort aus Texturen/Attributen)
-UEBERSCHREIBEN = {"Rinde": (0.13, 0.08, 0.05), "Laub_Nadel": (1.0, 1.0, 1.0), "Gebaeude": (0.45, 0.40, 0.36)}
+UEBERSCHREIBEN = {"Kit_Putz": (1.0, 1.0, 1.0), "Kit_Dach": (1.0, 1.0, 1.0), "Rinde": (0.13, 0.08, 0.05), "Laub_Nadel": (1.0, 1.0, 1.0), "Gebaeude": (0.45, 0.40, 0.36)}
 
 
 @schritt("Materialien")
 def materialien():
     pm = f"{SPIEL}/Materialien"; EAL.make_directory(pm)
 
-    def basis(name, translucent=False, baum=False):
+    def basis(name, translucent=False, baum=False, cd=0):
         m = AT.create_asset(name, pm, unreal.Material, unreal.MaterialFactoryNew())
         farbe = vec(0, "Farbe", (0.5, 0.5, 0.5), m)
         if baum:   # Farbe pro Instanz: Custom Data 0..2 (nur wenn der Node in dieser UE-Version existiert)
             try:
-                cd = MEL.create_material_expression(m, unreal.MaterialExpressionPerInstanceCustomData3Vector, -800, 0)
+                cdn = MEL.create_material_expression(m, unreal.MaterialExpressionPerInstanceCustomData3Vector, -800, 0)
+                try:
+                    cdn.set_editor_property("data_index", cd)
+                except Exception as e2:
+                    warn(f"data_index nicht setzbar: {e2!r}")
                 mul = MEL.create_material_expression(m, unreal.MaterialExpressionMultiply, -250, 0)
-                MEL.connect_material_expressions(farbe, "", mul, "A"); MEL.connect_material_expressions(cd, "", mul, "B")
+                MEL.connect_material_expressions(farbe, "", mul, "A"); MEL.connect_material_expressions(cdn, "", mul, "B")
                 MEL.connect_material_property(mul, "", unreal.MaterialProperty.MP_BASE_COLOR)
             except Exception as e:
                 warn(f"Custom Data Node fehlt ({e!r}): Baumfarbe nur als Parameter"); MEL.connect_material_property(farbe, "", unreal.MaterialProperty.MP_BASE_COLOR)
@@ -80,8 +84,10 @@ def materialien():
             MEL.connect_material_property(skal(400, "Deckkraft", 0.5, m), "", unreal.MaterialProperty.MP_OPACITY)
         MEL.recompile_material(m); return m
     einfach, folie, baum = basis("M_Einfach"), basis("M_Folie", translucent=True), basis("M_Baum", baum=True)
+    putz_m, dach_m = basis("M_HausPutz", baum=True, cd=0), basis("M_HausDach", baum=True, cd=3)   # Farbe pro Haus aus Custom Data 0..2 bzw. 3..5
     for name, d in json.load(open(os.path.join(BLENDER, "materialien.json"), encoding="utf-8")).items():
-        eltern = folie if name.startswith("Folie") else baum if name in ("Laub_Nadel", "Baumkrone") else einfach
+        eltern = (folie if name.startswith(("Folie", "Kit_Folie")) else baum if name in ("Laub_Nadel", "Baumkrone") else putz_m if name == "Kit_Putz"
+                  else dach_m if name == "Kit_Dach" else einfach)
         mi = AT.create_asset("MI_" + name, pm, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
         mi.set_editor_property("parent", eltern)
         if name in UEBERSCHREIBEN:
@@ -115,17 +121,32 @@ def mesh_laden(ordner, name):
     return unreal.load_asset(f"{ordner}/{name}")
 
 
-@schritt("Haeuser")
+@schritt("Haeuser (Modulbaukasten)")
 def haeuser():
-    ziel = f"{SPIEL}/Haeuser"; importiere(os.path.join(BLENDER, "haeuser.fbx"), ziel); n = 0
-    for r in csv.DictReader(open(os.path.join(BLENDER, "haeuser.csv"), encoding="utf-8")):
-        m = mesh_laden(ziel, r["name"])
-        if not m:
-            warn("Mesh fehlt: " + r["name"]); continue
-        zuweisen(m, (float(r["dach_r_lin"]), float(r["dach_g_lin"]), float(r["dach_b_lin"])))
-        a = ELL.spawn_actor_from_object(m, unreal.Vector(float(r["x_cm"]), float(r["y_cm"]), float(r["z_cm"])))
-        a.set_actor_label(r["name"]); a.set_folder_path("Gelaende/Haeuser"); n += 1
-    log(f"{n} Haeuser platziert")
+    ziel = f"{SPIEL}/Baukasten"; importiere(os.path.join(BLENDER, "baukasten.fbx"), ziel); meshes = {}
+    zeilen = list(csv.DictReader(open(os.path.join(DATEN, "haeuser_module.csv"), encoding="utf-8")))
+    for name in sorted({r["modul"] for r in zeilen}):
+        m = mesh_laden(ziel, name)
+        if m:
+            zuweisen(m); meshes[name] = m
+        else:
+            warn("Modul fehlt: " + name)
+    nach = {}
+    for r in zeilen:
+        nach.setdefault(r["modul"], []).append(r)
+    for name, lst in nach.items():
+        if name not in meshes:
+            continue
+        akt = ELL.spawn_actor_from_class(unreal.Actor, unreal.Vector(0, 0, 0)); akt.set_actor_label("Haeuser_" + name); akt.set_folder_path("Gelaende/Haeuser")
+        c = akt.add_component_by_class(unreal.InstancedStaticMeshComponent, False, unreal.Transform(), False)
+        c.set_static_mesh(meshes[name]); c.set_editor_property("num_custom_data_floats", 6)
+        tf = [unreal.Transform(unreal.Vector(float(r["x_cm"]), float(r["y_cm"]), float(r["z_cm"])), unreal.Rotator(0, 0, float(r["yaw_grad"])),
+                               unreal.Vector(float(r["sx"]), float(r["sy"]), float(r["sz"]))) for r in lst]
+        idx = c.add_instances(tf, True, True)
+        for i, r in zip(idx, lst):
+            for k, key in enumerate(("putz_r", "putz_g", "putz_b", "dach_r", "dach_g", "dach_b")):
+                c.set_custom_data_value(i, k, float(r[key]), False)
+    log(f"{len(zeilen)} Modul-Instanzen aus {len(nach)} Modultypen")
 
 
 @schritt("Schiessanlage und Gebaeudereste")

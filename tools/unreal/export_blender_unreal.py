@@ -1,7 +1,7 @@
 """Exportiert die Szene Oberwil-Lieli aus Blender 5.x fuer Unreal Engine 5.
 Im Blender-Skripteditor ausfuehren (Szene ist geoeffnet). Schreibt nach AUS:
-  haeuser.fbx            130 Haeuser, jedes Mesh mit Ursprung unten Mitte, alle am Nullpunkt
-  haeuser.csv            Position (Unreal cm, Y gespiegelt), Dachfarbe, Putzmaterial, Kategorie, Dachform
+  baukasten.fbx          30 Hausmodule (Wand_*, Sockel, Sat_*, Walm_*, Flach_Platte, Attika, Kamin, Tunnel_*), Ursprung = Modulursprung
+  (Modulplatzierung: Gelaende/oberwil-lieli/unreal/haeuser_module.csv, erzeugt von daten_fuer_unreal.py)
   schiessanlage.fbx      Schiessplattform, Scheibenanlage, Nummern (Weltkoordinaten, am Nullpunkt platzieren)
   gebaeude_rest.fbx      uebrige alte Gebaeudekloetze (Komplexfaelle), Weltkoordinaten
   baeume_varianten.fbx   6 Baumvarianten (Fichte_1..3, Laubbaum_11..13), Ursprung am Stammfuss
@@ -55,20 +55,11 @@ def merke(ob):
                 mats[m.name] = {}
 
 
-# ---- Haeuser
-zeilen = []; hobjs = []
-for ob in sorted([o for o in bpy.data.objects if o.name.startswith("Haus_")], key=lambda o: o.name):
-    nm = ob.name
-    vs = [ob.matrix_world @ v.co for v in ob.data.vertices]
-    mn = Vector((min(v.x for v in vs), min(v.y for v in vs), min(v.z for v in vs))); mx = Vector((max(v.x for v in vs), max(v.y for v in vs), 0))
-    c = Vector(((mn.x + mx.x) / 2, (mn.y + mx.y) / 2, mn.z))
-    hobjs.append(kopie(ob, nm, nullpunkt=c)); merke(ob)
-    putz = ob.material_slots[0].material.name if ob.material_slots and ob.material_slots[0].material else ""
-    zeilen.append([nm, round(c.x * 100, 1), round(-c.y * 100, 1), round(c.z * 100, 1), *[round(x, 4) for x in ob.color[:3]],
-                   putz, ob.get("kategorie", ""), ob.get("dach", ""), ob.get("flaeche_m2", "")])
-with open(os.path.join(AUS, "haeuser.csv"), "w", newline="", encoding="utf-8") as f:
-    w = csv.writer(f); w.writerow(["name", "x_cm", "y_cm", "z_cm", "dach_r_lin", "dach_g_lin", "dach_b_lin", "putz_material", "kategorie", "dachform", "flaeche_m2"]); w.writerows(zeilen)
-fbx("haeuser.fbx", hobjs)
+# ---- Baukasten-Module (ersetzen die frueheren 130 Einzelhaeuser)
+bk = []
+for ob in sorted(bpy.data.collections["Baukasten"].objects, key=lambda o: o.name):
+    nm = ob.name.replace("Baukasten_", ""); bk.append(kopie(ob, nm)); merke(ob)
+fbx("baukasten.fbx", bk)
 
 # ---- Schiessanlage (Text -> Mesh, Weltkoordinaten)
 teile = []

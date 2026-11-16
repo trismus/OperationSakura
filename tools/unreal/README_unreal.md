@@ -12,7 +12,9 @@ Stand: vorbereitet, **in Unreal noch nicht getestet**. Das Blender-Skript und di
 | `Gelaende/oberwil-lieli/unreal/landscape/` | `heightmap_1009.r16`, `schicht_*.png` (Gras, Stoppel, Acker, Wald, Strasse), `landscape_parameter.json` |
 | `Gelaende/oberwil-lieli/unreal/baeume.csv` | 11'465 Bäume in Unreal-Koordinaten (cm), Variante, Drehung, Skalierung, Farbe |
 | `Gelaende/oberwil-lieli/unreal/strassen.json` | 198 Strassen-/Bachlinien mit Höhe (cm) |
-| `Gelaende/oberwil-lieli/unreal/blender/` | `haeuser.fbx` (130), `schiessanlage.fbx`, `gebaeude_rest.fbx`, `baeume_varianten.fbx`, `haeuser.csv`, `materialien.json` |
+| `Gelaende/oberwil-lieli/unreal/haeuser_module.csv` | 10'727 Hausmodule (Modul, Position, Drehung, Skalierung, Putz-/Dachfarbe) in Unreal-Koordinaten |
+| `Gelaende/oberwil-lieli/unreal/blender/` | `baukasten.fbx` (30 Module), `schiessanlage.fbx`, `gebaeude_rest.fbx`, `baeume_varianten.fbx`, `materialien.json` |
+| `tools/gelaende/haeuser_module.py`, `haeuser_baukasten_blender.py` | Modulbaukasten: Platzierung aus dem Inventar, Module und Zusammenbau in Blender |
 
 ## Koordinaten
 
@@ -38,15 +40,15 @@ Das Landscape-Material mit den 5 Layern ist noch nicht gebaut.
 1. Plugin «Python Editor Script Plugin» aktivieren.
 2. Pfade am Anfang von `aufbau_unreal.py` prüfen (`ROOT`).
 3. Unreal-Konsole: `py "C:\...\OperationSakura\tools\unreal\aufbau_unreal.py"`, oder Tools, Execute Python Script.
-4. Das Skript legt Materialien (`M_Einfach`, `M_Folie`, `M_Baum` und je eine Instanz pro Blender-Material), die 130 Häuser mit eigener Dachfarbe, die Schiessanlage, die Gebäudereste, 11'465 Bäume (Instanced Static Mesh, Farbe pro Instanz) und 198 Splines unter `/Game/Sakura/Operation1` an.
+4. Das Skript legt Materialien (`M_Einfach`, `M_Folie`, `M_Baum` und je eine Instanz pro Blender-Material), die 130 Häuser als Modulbaukasten (30 Module, 10'727 Instanzen, Putz- und Dachfarbe pro Haus als Custom Data), die Schiessanlage, die Gebäudereste, 11'465 Bäume (Instanced Static Mesh, Farbe pro Instanz) und 198 Splines unter `/Game/Sakura/Operation1` an.
 5. Level speichern.
 
 ## 3. Kontrolle
 
-- Schützenhaus H100 steht bei etwa X −9485, Y 9766, die Schiessplattform zeigt Richtung Scheibenanlage.
+- Schützenhaus H100 steht bei etwa X −9485, Y 9766 (Modul-Instanzen mit `haus` = H100), die Schiessplattform zeigt Richtung Scheibenanlage.
 - Scheibenanlage bei etwa X 17270, Y 24500, Z 6830 (300 m vom Haus).
 - Die Nummern 1 bis 11 am Schiessstand sind lesbar und nicht gespiegelt.
-- Häuser stehen auf dem Landscape, nicht darin oder darüber. Bei Abweichungen von mehr als etwa 1 m prüfen, ob die Heightmap-Pixel um eine halbe Zelle verschoben sind (Resize von 2800 auf 1009 Pixel).
+- Häuser stehen auf dem Landscape, nicht darin oder darüber. Die Sockelmodule füllen Hänge bis 4 m auf. Bei Abweichungen von mehr als etwa 1 m prüfen, ob die Heightmap-Pixel um eine halbe Zelle verschoben sind (Resize von 2800 auf 1009 Pixel).
 - Falls alles gespiegelt wirkt: FBX-Achsen im Export ändern (Forward Y statt −Y) und neu exportieren.
 
 ## Bekannte Lücken

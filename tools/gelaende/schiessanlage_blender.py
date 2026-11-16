@@ -1,5 +1,6 @@
 """Schiessanlage Oberwil-Lieli (300 m) in Blender 5.x: Schützenhaus H100 mit Schiessplattform und
-Scheibenanlage. Voraussetzung: haeuser_blender.py ist gelaufen (Objekt Haus_H100 existiert).
+Scheibenanlage. Voraussetzung: haeuser_baukasten_blender.py ist gelaufen (Haus H100 steht dann als Module; die Front ist dort schon Wand_Voll).
+Ist noch das alte Einzelobjekt Haus_H100 vorhanden (Vorgaenger haeuser_blender.py), werden dessen Fassadenfenster entfernt.
 
 Schützenhaus H100: Vorderfront zur Scheibenanlage: Betonplatte, Vordach (Blech) auf 5 Stützen,
 11 Schiessstände im Abstand 1,5 m mit Schiessöffnung, Fensterbank, Matte, Auflagebock, Trennwände,
@@ -126,12 +127,13 @@ for off in (0.01, -0.01):
 S.mesh("Schiessstand_Anlage")
 for i in range(11):
     text("Lanenr_%d" % (i + 1), str(i + 1), S, (i - 5) * 1.5, 0.06, zp + 2.3, 0.30, SCH)
-hm = bpy.data.objects["Haus_H100"].data; bm = bmesh.new(); bm.from_mesh(hm); bm.faces.ensure_lookup_table(); dead = []
-for f in bm.faces:   # alte Fassadenfenster an der Front entfernen
-    c = f.calc_center_median()
-    if f.material_index in (2, 3) and (Vector((c.x, c.y)) - Vector((cx, cy))).dot(n) > B / 2 - 0.2:
-        dead.append(f)
-bmesh.ops.delete(bm, geom=dead, context="FACES"); bm.to_mesh(hm); bm.free()
+if "Haus_H100" in bpy.data.objects:
+    hm = bpy.data.objects["Haus_H100"].data; bm = bmesh.new(); bm.from_mesh(hm); bm.faces.ensure_lookup_table(); dead = []
+    for f in bm.faces:   # alte Fassadenfenster an der Front entfernen
+        c = f.calc_center_median()
+        if f.material_index in (2, 3) and (Vector((c.x, c.y)) - Vector((cx, cy))).dot(n) > B / 2 - 0.2:
+            dead.append(f)
+    bmesh.ops.delete(bm, geom=dead, context="FACES"); bm.to_mesh(hm); bm.free()
 
 # ---- Scheibenanlage
 m = -d; p = Vector((-d.y, d.x)); T = Mb(S0.x, S0.y, p.x, p.y, m.x, m.y)

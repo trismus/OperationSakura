@@ -1,15 +1,15 @@
 {
- "Putz_4": {
+ "Kit_Putz": {
   "farbe_lin": [
-   0.448,
-   0.42,
-   0.3801
+   0.8,
+   0.8,
+   0.8
   ],
   "rauheit": 0.9,
   "metall": 0.0,
   "deckkraft": 1.0
  },
- "Dach_Haus": {
+ "Kit_Dach": {
   "farbe_lin": [
    0.8,
    0.8,
@@ -19,85 +19,65 @@
   "metall": 0.0,
   "deckkraft": 1.0
  },
- "Fenster": {
+ "Kit_Fenster": {
   "farbe_lin": [
-   0.03,
-   0.045,
-   0.06
+   0.0023,
+   0.0035,
+   0.0049
   ],
   "rauheit": 0.08,
   "metall": 0.0,
   "deckkraft": 1.0
  },
- "Tuer_Holz": {
+ "Kit_Rahmen": {
   "farbe_lin": [
-   0.12,
-   0.07,
-   0.04
+   0.01,
+   0.0072,
+   0.006
   ],
   "rauheit": 0.6,
   "metall": 0.0,
   "deckkraft": 1.0
  },
- "Folie_Gewaechshaus": {
+ "Kit_Holz": {
   "farbe_lin": [
-   0.75,
-   0.78,
-   0.75
+   0.0732,
+   0.0272,
+   0.0085
+  ],
+  "rauheit": 0.6,
+  "metall": 0.0,
+  "deckkraft": 1.0
+ },
+ "Kit_Blech": {
+  "farbe_lin": [
+   0.1706,
+   0.1873,
+   0.196
+  ],
+  "rauheit": 0.45,
+  "metall": 0.6,
+  "deckkraft": 1.0
+ },
+ "Kit_Sockel": {
+  "farbe_lin": [
+   0.1706,
+   0.1706,
+   0.1549
+  ],
+  "rauheit": 0.95,
+  "metall": 0.0,
+  "deckkraft": 1.0
+ },
+ "Kit_Folie": {
+  "farbe_lin": [
+   0.5225,
+   0.5705,
+   0.5225
   ],
   "rauheit": 0.35,
   "metall": 0.0,
   "deckkraft": 0.75
- },
- "Putz_5": {
-  "farbe_lin": [
-   0.8276,
-   0.8073,
-   0.7484
-  ],
-  "rauheit": 0.9,
-  "metall": 0.0,
-  "deckkraft": 1.0
- },
- "Putz_1": {
-  "farbe_lin": [
-   0.7484,
-   0.7106,
-   0.6038
-  ],
-  "rauheit": 0.9,
-  "metall": 0.0,
-  "deckkraft": 1.0
- },
- "Putz_2": {
-  "farbe_lin": [
-   0.5225,
-   0.477,
-   0.3931
-  ],
-  "rauheit": 0.9,
-  "metall": 0.0,
-  "deckkraft": 1.0
- },
- "Putz_3": {
-  "farbe_lin": [
-   0.6921,
-   0.5705,
-   0.3424
-  ],
-  "rauheit": 0.9,
-  "metall": 0.0,
-  "deckkraft": 1.0
- },
- "Putz_0": {
-  "farbe_lin": [
-   0.6383,
-   0.6038,
-   0.5071
-  ],
-  "rauheit": 0.9,
-  "metall": 0.0,
-  "deckkraft": 1.0
  },
  "Beton": {
   "farbe_lin": [
@@ -166,6 +146,16 @@
    0.0023
   ],
   "rauheit": 0.8,
+  "metall": 0.0,
+  "deckkraft": 1.0
+ },
+ "Fenster": {
+  "farbe_lin": [
+   0.03,
+   0.045,
+   0.06
+  ],
+  "rauheit": 0.08,
   "metall": 0.0,
   "deckkraft": 1.0
  },

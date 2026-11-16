@@ -5,6 +5,7 @@ Erzeugt in Gelaende/oberwil-lieli/unreal/:
   landscape/landscape_parameter.json  Scale/Location fuer den Landscape-Actor
   baeume.csv                        11465 Baeume in Unreal-Koordinaten (cm)
   strassen.json                     Strassen und Baeche als Polylinien (cm, mit Hoehe)
+  haeuser_module.csv                10727 Hausmodule in Unreal-Koordinaten (aus gebaeude/haeuser_module.csv, Skript haeuser_module.py)
 Koordinaten: Blender (1 Einheit = 1 m, X Ost, Y Nord, Z = Hoehe - 500 m) -> Unreal (cm, Y gespiegelt):
   x_ue = x*100, y_ue = -y*100, z_ue = z*100."""
 import numpy as np, json, csv, os, random
@@ -51,4 +52,12 @@ for typ in ("roads","water"):
             pts=[[round((e-2672500)*100,1),round(-(n-1243000)*100,1),round(float(zat(e-2672500,n-1243000))*100+5,1)] for e,n in ln]
             res.append({"typ":typ,"id":ft["featureId"],"objektart":ft["properties"].get("objektart"),"belagsart":ft["properties"].get("belagsart"),"punkte_cm":pts})
 json.dump(res,open(f"{OUT}/strassen.json","w"))
+# --- Hausmodule (Modulbaukasten): Blender-Meter -> Unreal-cm, Yaw gespiegelt
+mod=list(csv.DictReader(open(f"{ROOT}/gebaeude/haeuser_module.csv",encoding="utf-8")))
+with open(f"{OUT}/haeuser_module.csv","w",newline="",encoding="utf-8") as f:
+    w=csv.writer(f); w.writerow(["haus","modul","x_cm","y_cm","z_cm","yaw_grad","sx","sy","sz","putz_r","putz_g","putz_b","dach_r","dach_g","dach_b"])
+    for r in mod:
+        w.writerow([r["haus"],r["modul"],round(float(r["x"])*100,1),round(-float(r["y"])*100,1),round(float(r["z"])*100,1),round(-float(r["yaw_grad"])%360,2),
+                    r["sx"],r["sy"],r["sz"],r["putz_r"],r["putz_g"],r["putz_b"],r["dach_r"],r["dach_g"],r["dach_b"]])
+print("Module",len(mod))
 print("Landscape",json.load(open(f"{OUT}/landscape/landscape_parameter.json"))["scale"],"| Baeume",len(P),"| Linien",len(res))
