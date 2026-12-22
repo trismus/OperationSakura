@@ -111,6 +111,14 @@ Test mission `Sakura/Saved/Missionen/mk_test_film.json` (map Geisshöfe): 3 shot
 - Multiplayer: a film for one side, a player who joins during a film, a player who skips.
 - iPad: no build.
 - The shot `schulter` does not always put the speaker in the picture. The camera looks correctly in the direction of the second figure, but a figure that stands very near is at the lower edge. The camera recording in the game (stage 5) is the better answer to this; until then an author must examine the shot in a test.
+
+### Added 2026-12-21, 04:50: the camera and the plants
+
+The first films in the campaign (`kampagne-dunkler-wald-filme`) showed a fully green picture in the moor: the camera was inside the reeds. Reeds, bushes and trees are instances without collision, thus no trace finds them.
+
+`SakuraFilm.cpp` now keeps the camera free in three ways, before it makes the rotation: a minimum distance of 1.8 m to the look point; a push away from each figure nearer than 1.1 m to the camera; a push out of the line of sight for a figure that stands in it; and a trace against walls (`ECC_WorldStatic`), where the hit counts only if it is more than 1.8 m from the look point. The over-the-shoulder camera is now at 2.05 m and its distance comes from `abstand_m`.
+
+**None of this sees vegetation.** A camera below about 3 m in reeds or in a dense forest gives a green picture. Thus the planner must warn about it (package 7), and the camera recording in the game (stage 5) stays the correct answer.
 - A mission with films is larger than one without. The mission that the server sends to the clients has a limit of 60'000 characters (`ASakuraGameState`). A very large campaign mission can go over it; then a client does not know the film. Examine this before release 0.3.0.
 
 ## 5. Next

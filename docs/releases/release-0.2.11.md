@@ -37,6 +37,22 @@ Status: server and homepage are live. The iPad build is on TestFlight. The relea
 
 NOTE: Testers with build .70 cannot join the 0.2.11 server. They must install build .71 after the approval.
 
+## What of "markers, waypoints and films" is really in build .71 (added 2026-12-21, 04:20)
+
+The iPad archive is from 03:24. These times are from the files on the Mac:
+
+| Part | Time | In build .71? |
+|---|---|---|
+| Format, markers, waypoints, film player, rule actions | before 03:20 | **Yes** |
+| Camera clearance of the film (minimum distance, push out of figures and of the line of sight) | 03:29 and 03:41 | **No** |
+| Over-the-shoulder camera at 2.05 m with `abstand_m` | 03:41 | **No** |
+| Film and markers in `dw1_willkommen_im_wald` | 03:24 | **Uncertain**, the file was written in the same minute as the archive |
+| Film and markers in `dw2_stahl_bei_sengelen` | 03:51 | **No** |
+
+Thus build .71 can play films, but a film in the moor of mission 2 can put the camera in the reeds (see `kampagne-dunkler-wald-filme`). The next build takes the corrections with it.
+
+The web planner on the VPS is **not** affected: the deployed page (built 03:25) has no step "Marker". The new planner (`Server/planer/planer.js`, 03:53) is only on the Mac and waits for a browser test and the approval of Christian.
+
 ## Rollback
 1. Stop the game server container.
 2. Copy /opt/sakura/backups/gameserver_0.2.10 back to /opt/sakura/gameserver/build.
