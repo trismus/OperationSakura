@@ -32,10 +32,10 @@ NOTE: Testers with build .70 cannot join the 0.2.11 server. They must install bu
 
 | Topic | State | Document |
 |---|---|---|
-| Mission planner v3 | Stage 1 (markers) and stage 3 (films) are in work. Release 0.3.0 is planned | `docs/planer/konzept-planer-v3.md` |
+| Mission planner v3, release 0.3.0 | Packages 1, 2, 3, 6 and 7 are built and examined (format, markers and waypoints in the game, film player, marker step and film editor in the web planner). Packages 4, 5 and 8 are open. The planner page on the VPS does not have the steps "Marker" and "Filme" yet. | `docs/planer/konzept-planer-v3.md` |
 | Campaign in the game | Planned as release 0.3.1, after 0.3.0 | `docs/planer/konzept-planer-v3.md` |
 | Maps from the server | Data-card format. This is a separate and later task | `docs/planer/konzept-planer-v3.md` |
-| Repository for documentation | This repository. The project documents are mirrored to `docs/` | `docs/arbeitsweise-repo.md` |
+| Repository for documentation | This repository. All 153 project documents are mirrored to `docs/` (2026-12-22). | `docs/arbeitsweise-repo.md` |
 
 ## 4. Main gaps against the manifest
 
