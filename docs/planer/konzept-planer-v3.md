@@ -407,6 +407,8 @@ Jede Etappe ist für sich brauchbar und endet mit etwas Spielbarem. Spielcode-Ä
 
 Nach den Entscheiden vom 21.12. ist das der Inhalt des nächsten Builds. Reihenfolge so, dass nach jedem Paket etwas Prüfbares da ist.
 
+**Stand 22.12.2026:** Pakete 1, 2, 3, 6 und 7 sind gebaut und geprüft (siehe `planer-v3-etappe-1-marker`, `planer-v3-etappe-3-filme`, `planer-v3-etappe-6-marker-im-planer`, `planer-v3-etappe-7-filme-im-planer`). Offen sind Paket 4 (Abflug-Abspann über den neuen Abspieler), Paket 5 (Fähigkeits-Handschlag) und Paket 8 (Release 0.3.0). Die Planer-Seite auf dem VPS hat die Schritte «Marker» und «Filme» noch nicht; sie geht mit 0.3.0 hoch.
+
 | # | Paket | Dateien (Mac, `~/Operation Sakura`) | Prüfbar durch |
 |---|---|---|---|
 | 1 | **Format**: `marker`, `aufgabe.marker` / `wegpunkt` / `art`, `filme`, `gruppe`, `min_app`, `braucht`; neue Limits | `SakuraMission.h/.cpp` | Eine von Hand geschriebene Testmission lädt ohne Fehler, Log zeigt Marker- und Filmzahl |
