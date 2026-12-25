@@ -6,6 +6,16 @@ Format: one line for each change. The release documents in `docs/releases/` give
 
 NOTE: The releases before 0.2.4 have no release document. Their changes are in the topic documents in `docs/`.
 
+## [Unreleased]
+
+### Added
+- Added two 300 m shooting ranges to the map Dunkler Wald, in the shooting houses of Oberwil-Lieli (11 lanes) and Aesch (6 lanes). You can walk through all rooms.
+- Added a hit display with points, average, hit rate, group size and mean position, and the programs Probe, Präzision and Schnellfeuer.
+- Added the missions "Schiessstand Oberwil-Lieli" and "Schiessstand Aesch".
+
+### Fixed
+- Corrected the bullet path. The drop of the bullet does not change with the frame rate at 300 m.
+
 ## [0.2.11] – 2026-12-21
 
 ### Added
